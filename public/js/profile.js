@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch(`/api/farmer-data/${farmerId}`);
             if (!response.ok) {
                 const errorData = await response.json();
-                throw new Error(errorData.message || 'Could not fetch farmer data');
+                throw new Error(errorData.message || (window.t && window.t.couldNotFetchFarmerData) || 'Could not fetch farmer data');
             }
             farmerData = await response.json();
 
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await fetchAndRenderForecast(farmerData.location);
             }
         } catch (error) {
-            dashboardContent.innerHTML = `<p class="text-red-500 font-semibold">Error: ${error.message}. Please try logging in again.</p>`;
+            dashboardContent.innerHTML = `<p class="text-red-500 font-semibold">${(window.t && window.t.errorTryLoggingInAgain) || 'Error: Please try logging in again.'}</p>`;
         }
     }
 
@@ -57,19 +57,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderLeftSidebar() {
         leftSidebar.innerHTML = `
-            <div class="text-2xl font-bold mb-10 px-2">agri cultur</div>
+            <div class="text-2xl font-bold mb-10 px-2">Krishi Sakhi</div>
             <nav class="flex-grow">
                 <ul>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors bg-[#D4EDDA] text-[#155724] border-l-4 border-[#28A745]"><span class="material-icons mr-3">dashboard</span>Dashboard</a></li>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">analytics</span>Analytics</a></li>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">grass</span>Fields</a></li>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">agriculture</span>Harvesting</a></li>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">account_balance_wallet</span>Finances</a></li>
-                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">wb_sunny</span>Weather</a></li>
-                    <li><a href="#" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">settings</span>Settings</a></li>
+                    <li class="mb-2"><a href="#" class="flex items-center p-3 rounded-lg transition-colors bg-[#D4EDDA] text-[#155724] border-l-4 border-[#28A745]"><span class="material-icons mr-3">dashboard</span>${(window.t && window.t.dashboard) || 'Dashboard'}</a></li>
+                    <li class="mb-2"><a href="/diagnosis" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">analytics</span>${(window.t && window.t.diagnosis) || 'Diagnosis'}</a></li>
+                    <li class="mb-2"><a href="/labs" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">grass</span>${(window.t && window.t.labs) || 'Labs'}</a></li>
+                    <li class="mb-2"><a href="/weather" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span <span class="material-icons mr-3">wb_sunny</span>${(window.t && window.t.weather) || 'Weather'}</a></li>
+                    <li class="mb-2"><a href="/marketplace" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">account_balance_wallet</span>${(window.t && window.t.marketplace) || 'Marketplace'}</a></li>
+                    <li><a href="/chatbot" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">settings</span>${(window.t && window.t.chatbot) || 'Chatbot'}</a></li>
                 </ul>
             </nav>
-            <div><a href="/" id="logout-btn" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">logout</span>Logout</a></div>
+            <div><a href="/" id="logout-btn" class="flex items-center p-3 rounded-lg transition-colors hover:bg-gray-700"><span class="material-icons mr-3">logout</span>${(window.t && window.t.logout) || 'Logout'}</a></div>
         `;
         document.getElementById('logout-btn').addEventListener('click', () => {
             window.location.href = '/logout';
@@ -81,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rightSidebar.innerHTML = `
             <div class="p-6 flex flex-col h-full">
                 <div class="flex justify-between items-center mb-8">
-                    <h3 class="font-bold text-xl">Profile</h3>
+                    <h3 class="font-bold text-xl">${(window.t && window.t.profile) || 'Profile'}</h3>
                     <button id="close-profile-btn" class="text-gray-500"><span class="material-icons">close</span></button>
                 </div>
                 <div class="flex flex-col items-center text-center border-b pb-6">
@@ -90,17 +89,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p class="text-sm text-gray-500">${farmerData.location}</p>
                 </div>
                 <div class="mt-8">
-                    <h3 class="font-bold text-xl mb-4">Current Farm Details</h3>
+                    <h3 class="font-bold text-xl mb-4">${(window.t && window.t.currentFarmDetails) || 'Current Farm Details'}</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><strong>Land Size:</strong> ${latestFarmDetails.landSize || 'N/A'}</li>
-                        <li><strong>Main Crop:</strong> ${latestFarmDetails.mainCrop || 'N/A'}</li>
-                        <li><strong>Irrigation:</strong> ${latestFarmDetails.irrigationMethod || 'N/A'}</li>
+                        <li><strong>${(window.t && window.t.landSize) || 'Land Size'}:</strong> ${latestFarmDetails.landSize || 'N/A'}</li>
+                        <li><strong>${(window.t && window.t.mainCrop) || 'Main Crop'}:</strong> ${latestFarmDetails.mainCrop || 'N/A'}</li>
+                        <li><strong>${(window.t && window.t.irrigation) || 'Irrigation'}:</strong> ${latestFarmDetails.irrigationMethod || 'N/A'}</li>
                     </ul>
                 </div>
                 <div class="mt-4 flex-grow overflow-y-auto">
-                    <h3 class="font-bold text-lg mb-2">Previous Crops</h3>
+                    <h3 class="font-bold text-lg mb-2">${(window.t && window.t.previousCrops) || 'Previous Crops'}</h3>
                     <ul class="space-y-1 text-sm text-gray-600">
-                        ${farmerData.farmDetails.slice(0, -1).map(fd => `<li>- ${fd.mainCrop}</li>`).join('') || '<li>No previous crops logged.</li>'}
+                        ${farmerData.farmDetails.slice(0, -1).map(fd => `<li>- ${fd.mainCrop}</li>`).join('') || `<li>${(window.t && window.t.noPreviousCrops) || 'No previous crops logged.'}</li>`}
                     </ul>
                 </div>
             </div>
@@ -113,27 +112,27 @@ document.addEventListener('DOMContentLoaded', () => {
         dashboardContent.innerHTML = `
             <div id="alert-container" class="mb-4"></div>
             <section>
-                <h2 class="text-xl font-semibold mb-4">Summary</h2>
+                <h2 class="text-xl font-semibold mb-4">${(window.t && window.t.summary) || 'Summary'}</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="bg-gray-50 p-6 rounded-2xl">
-                        <div><p class="text-gray-500">${latestFarmDetails.mainCrop || 'Main Crop'}</p><p class="text-sm text-gray-400">Total production</p></div>
-                        <p class="text-3xl font-bold mt-2">125 <span class="text-lg font-medium">Tons</span></p>
+                        <div><p class="text-gray-500">${latestFarmDetails.mainCrop || ((window.t && window.t.mainCrop) || 'Main Crop')}</p><p class="text-sm text-gray-400">${(window.t && window.t.totalProduction) || 'Total production'}</p></div>
+                        <p class="text-3xl font-bold mt-2">125 <span class="text-lg font-medium">${(window.t && window.t.tons) || 'Tons'}</span></p>
                     </div>
                     <div class="bg-gray-50 p-6 rounded-2xl">
-                        <div><p class="text-gray-500">Target Profit</p><p class="text-sm text-gray-400">This Season</p></div>
+                        <div><p class="text-gray-500">${(window.t && window.t.targetProfit) || 'Target Profit'}</p><p class="text-sm text-gray-400">${(window.t && window.t.thisSeason) || 'This Season'}</p></div>
                         <p class="text-3xl font-bold mt-2">$25,000</p>
                     </div>
                     <div class="col-span-1 md:col-span-2 bg-gray-50 p-6 rounded-2xl" id="weather-container">
-                        <p class="text-gray-500">Loading today's weather...</p>
+                        <p class="text-gray-500">${(window.t && window.t.loadingWeather) || "Loading today's weather..."}</p>
                     </div>
                 </div>
             </section>
             <section class="mt-8">
-                <h2 class="text-xl font-semibold mb-4">Manage your farm</h2>
+                <h2 class="text-xl font-semibold mb-4">${(window.t && window.t.manageYourFarm) || 'Manage your farm'}</h2>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-2 rounded-2xl overflow-hidden h-64 lg:h-auto"><img alt="Cornfield" class="w-full h-full object-cover" src="https://images.pexels.com/photos/18720483/pexels-photo-18720483.jpeg"/></div>
                     <div class="grid grid-cols-2 gap-4" id="forecast-container">
-                        <p class="col-span-2 text-gray-500 text-center">Loading 4-day forecast...</p>
+                        <p class="col-span-2 text-gray-500 text-center">${(window.t && window.t.loadingForecast) || 'Loading 4-day forecast...'}</p>
                     </div>
                 </div>
             </section>
@@ -163,7 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             const calendarContainer = document.getElementById('calendar-container');
             if (calendarContainer) {
-                calendarContainer.innerHTML = `<p class="p-4 bg-yellow-100 text-yellow-800 rounded-lg">No crop calendar available for ${cropName}.</p>`;
+                const msg = (window.t && window.t.noCalendarFor) || 'No crop calendar available for';
+                calendarContainer.innerHTML = `<p class="p-4 bg-yellow-100 text-yellow-800 rounded-lg">${msg} ${cropName}.</p>`;
             }
         }
     }
@@ -174,9 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let calendarHTML = `
             <div class="bg-white p-6 rounded-2xl shadow-lg">
-                <h3 class="text-xl font-semibold mb-4">Your Crop Calendar for ${farmerData.farmDetails[farmerData.farmDetails.length - 1].mainCrop}</h3>
+                <h3 class="text-xl font-semibold mb-4">${((window.t && window.t.yourCropCalendarFor) || 'Your Crop Calendar for')} ${farmerData.farmDetails[farmerData.farmDetails.length - 1].mainCrop}</h3>
                 <div class="mb-4">
-                    <label for="sowing-date" class="block text-sm font-medium text-gray-700">Change Sowing Date:</label>
+                    <label for="sowing-date" class="block text-sm font-medium text-gray-700">${(window.t && window.t.changeSowingDate) || 'Change Sowing Date:'}</label>
                     <input type="date" id="sowing-date" class="mt-1 block w-full md:w-1/3 p-2 border border-gray-300 rounded-md shadow-sm">
                 </div>
                 <div id="calendar-activities" class="space-y-4"></div>
@@ -227,89 +227,75 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- NEW Function to Fetch and Render Today's Weather ---
+    // --- Render Today's Weather from static data (no API) ---
     async function fetchAndRenderTodayWeather(location) {
         const weatherContainer = document.getElementById('weather-container');
         if (!weatherContainer) return;
 
-        weatherContainer.innerHTML = '<p class="text-gray-500">Loading today\'s weather...</p>';
+        weatherContainer.innerHTML = `<p class="text-gray-500">${(window.t && window.t.loadingWeather) || "Loading today's weather..."}</p>`;
 
-        try {
-            const response = await fetch('/api/get-weather', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ location }) 
-            });
-            if (!response.ok) throw new Error('Failed to fetch weather');
+        // Static sample weather data (customize as needed)
+        const weatherData = {
+            main: { temp: 29.6 },
+            weather: [{ main: 'Clouds', description: 'scattered clouds', icon: '03d' }]
+        };
 
-            const weatherData = await response.json();
-            
-            const temp = Math.round(weatherData.main.temp);
-            const description = weatherData.weather[0].description;
-            const iconUrl = `http://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`;
-            
-            const weatherHtml = `
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-lg font-semibold">${farmerData.location}</p>
-                        <p class="text-sm text-gray-600">${description}</p>
-                    </div>
-                    <div class="text-right">
-                        <p class="text-4xl font-bold">${temp}°C</p>
-                        <img src="${iconUrl}" alt="${description}" class="w-16 h-16 inline-block"/>
-                    </div>
+        const temp = Math.round(weatherData.main.temp);
+        const description = weatherData.weather[0].description;
+        const iconUrl = `http://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`;
+
+        const weatherHtml = `
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-lg font-semibold">${farmerData.location}</p>
+                    <p class="text-sm text-gray-600">${description}</p>
                 </div>
-            `;
-            weatherContainer.innerHTML = weatherHtml;
-
-        } catch (error) {
-            console.error("Weather fetch error:", error);
-            weatherContainer.innerHTML = `<p class="text-red-500">Error loading weather data.</p>`;
-        }
+                <div class="text-right">
+                    <p class="text-4xl font-bold">${temp}°C</p>
+                    <img src="${iconUrl}" alt="${description}" class="w-16 h-16 inline-block"/>
+                </div>
+            </div>
+        `;
+        weatherContainer.innerHTML = weatherHtml;
     }
     
-    // --- NEW Function to Fetch and Render 4-Day Forecast ---
+    // --- Render 4-Day Forecast from static data (no API) ---
     async function fetchAndRenderForecast(location) {
         const forecastContainer = document.getElementById('forecast-container');
         if (!forecastContainer) return;
 
-        forecastContainer.innerHTML = '<p class="col-span-2 text-gray-500 text-center">Loading 4-day forecast...</p>';
+        forecastContainer.innerHTML = `<p class="col-span-2 text-gray-500 text-center">${(window.t && window.t.loadingForecast) || "Loading 4-day forecast..."}</p>`;
 
-        try {
-            const response = await fetch('/api/get-forecast', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ location })
-            });
-            if (!response.ok) throw new Error('Failed to fetch forecast');
+        // Static 4-day forecast sample (timestamps are today + n days)
+        const now = Date.now();
+        const dayMs = 24 * 60 * 60 * 1000;
+        const forecastData = [
+            { dt: Math.floor((now + 1 * dayMs) / 1000), main: { temp: 30 }, weather: [{ main: 'Clear', description: 'clear sky', icon: '01d' }] },
+            { dt: Math.floor((now + 2 * dayMs) / 1000), main: { temp: 28 }, weather: [{ main: 'Clouds', description: 'few clouds', icon: '02d' }] },
+            { dt: Math.floor((now + 3 * dayMs) / 1000), main: { temp: 27 }, weather: [{ main: 'Rain', description: 'light rain', icon: '10d' }] },
+            { dt: Math.floor((now + 4 * dayMs) / 1000), main: { temp: 31 }, weather: [{ main: 'Clear', description: 'sunny', icon: '01d' }] }
+        ];
 
-            const forecastData = await response.json();
-            
-            // Call the new alert function with the fetched data
-            checkAndRenderAlerts(forecastData, farmerData);
+        // Use forecast for alerts
+        checkAndRenderAlerts(forecastData, farmerData);
 
-            let forecastHtml = '';
-            forecastData.forEach(day => {
-                const date = new Date(day.dt * 1000).toLocaleDateString();
-                const temp = Math.round(day.main.temp);
-                const description = day.weather[0].description;
-                const iconUrl = `http://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png`;
+        let forecastHtml = '';
+        forecastData.forEach(day => {
+            const date = new Date(day.dt * 1000).toLocaleDateString();
+            const temp = Math.round(day.main.temp);
+            const description = day.weather[0].description;
+            const iconUrl = `http://openweathermap.org/img/wn/${day.weather[0].icon}@2x.png`;
 
-                forecastHtml += `
-                    <div class="bg-gray-50 p-4 rounded-2xl text-center">
-                        <p>${date}</p>
-                        <img src="${iconUrl}" alt="${description}" class="w-12 h-12 mx-auto"/>
-                        <p class="text-3xl font-bold">${temp}°</p>
-                        <p>${description}</p>
-                    </div>
-                `;
-            });
-            forecastContainer.innerHTML = forecastHtml;
-
-        } catch (error) {
-            console.error("Forecast fetch error:", error);
-            forecastContainer.innerHTML = `<p class="col-span-2 text-red-500 text-center">Error loading forecast data.</p>`;
-        }
+            forecastHtml += `
+                <div class="bg-gray-50 p-4 rounded-2xl text-center">
+                    <p>${date}</p>
+                    <img src="${iconUrl}" alt="${description}" class="w-12 h-12 mx-auto"/>
+                    <p class="text-3xl font-bold">${temp}°</p>
+                    <p>${description}</p>
+                </div>
+            `;
+        });
+        forecastContainer.innerHTML = forecastHtml;
     }
 
     // NEW FUNCTION: The core logic to check for weather-related alerts
