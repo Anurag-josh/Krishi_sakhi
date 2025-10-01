@@ -24,6 +24,7 @@ const expertRoutes = require('./routes/experts.js');
 const Message = require('./models/message');
 const onboarding = require('./routes/onboarding.js');
 const profileRoutes = require('./routes/Profile.js');
+const calendarRoutes = require('./routes/calendar');
 const socketUserMap = new Map();
 
 
@@ -34,10 +35,6 @@ const { Server } = require('socket.io');
 const server = http.createServer(app);
 const io = new Server(server);
 //-------spcket-------------
-
-
-
-
 
 
 const i18n = require('i18n');
@@ -244,6 +241,7 @@ app.use('/weather', weatherRoutes);
 app.use('/marketplace', marketplaceRoutes);
 app.use('/experts', expertRoutes);
 app.use('/', profileRoutes);
+app.use('/', calendarRoutes);
 
 
 

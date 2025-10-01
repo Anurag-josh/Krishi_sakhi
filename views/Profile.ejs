@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- id="user-avatar" -->
     <!-- Analytics -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -25,6 +26,7 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
+<!-- http://localhost:5000 -->
 <body class="bg-[#F0F2F5] h-screen overflow-hidden">
     <div id="app-wrapper" class="flex h-full">
         <!-- Left Sidebar -->
@@ -128,6 +130,62 @@
             errorTryLoggingInAgain: '<%= __("Error: Please try logging in again.") %>',
             failedToFetchWeather: '<%= __("Failed to fetch weather") %>',
             failedToFetchForecast: '<%= __("Failed to fetch forecast") %>'
+        };
+    </script>
+    <script>
+        // Embedded seed data for crop calendar (fallback/population in UI)
+        window.SEED_CROPS = [
+            { crop_id: "rice_mundakan_kerala", crop_name: "Rice (Paddy)", variety: "Mundakan Season" },
+            { crop_id: "coconut_wct_kerala", crop_name: "Coconut", variety: "West Coast Tall" },
+            { crop_id: "rubber_rrii105_kerala", crop_name: "Rubber", variety: "RRII 105" },
+            { crop_id: "pepper_panniyur1_kerala", crop_name: "Black Pepper", variety: "Panniyur-1" },
+            { crop_id: "banana_nendran_kerala", crop_name: "Banana", variety: "Nendran" },
+            { crop_id: "ginger_rio_kerala", crop_name: "Ginger", variety: "Rio de Janeiro" },
+            { crop_id: "turmeric_prathibha_kerala", crop_name: "Turmeric", variety: "Prathibha" },
+            { crop_id: "tapioca_h226_kerala", crop_name: "Tapioca (Cassava)", variety: "Sree Vijaya (H-226)" },
+            { crop_id: "cardamom_malabar_kerala", crop_name: "Cardamom", variety: "Malabar" },
+            { crop_id: "bittergourd_preethi_kerala", crop_name: "Bitter Gourd", variety: "Preethi" },
+            { crop_id: "okra_arka_kerala", crop_name: "Okra (Lady's Finger)", variety: "Arka Anamika" },
+            { crop_id: "tomato_shakthi_kerala", crop_name: "Tomato", variety: "Shakthi" },
+            { crop_id: "cucumber_aa_kerala", crop_name: "Cucumber", variety: "Arunima" },
+            { crop_id: "yam_gajendra_kerala", crop_name: "Elephant Foot Yam", variety: "Gajendra" },
+            { crop_id: "pineapple_kew_kerala", crop_name: "Pineapple", variety: "Kew" },
+            { crop_id: "jackfruit_allseason_kerala", crop_name: "Jackfruit", variety: "All Season" },
+            { crop_id: "mango_neelam_kerala", crop_name: "Mango", variety: "Neelam" },
+            { crop_id: "coffee_robusta_kerala", crop_name: "Coffee", variety: "Robusta" },
+            { crop_id: "arecanut_mangal_kerala", crop_name: "Arecanut", variety: "Mangala" },
+            { crop_id: "nutmeg_viswa_kerala", crop_name: "Nutmeg", variety: "Viswashree" }
+        ];
+
+        // Minimal task set for client-side generation fallback (used only if API not available)
+        window.SEED_TASKS = {
+            "rice_mundakan_kerala": [
+                { task_name: "Land Preparation", days_after_sowing: -15, task_description: "Plough the field 2-3 times and level it properly.", task_type: "Weeding" },
+                { task_name: "Basal Fertilizer", days_after_sowing: 0, task_description: "Apply NPK mixture and organic manure as basal dose before transplanting.", task_type: "Fertilizer" },
+                { task_name: "Transplanting", days_after_sowing: 1, task_description: "Transplant 2-3 seedlings per hill at proper spacing.", task_type: "Default" },
+                { task_name: "First Weeding", days_after_sowing: 20, task_description: "Perform hand weeding to control initial weed growth.", task_type: "Weeding" },
+                { task_name: "First Top Dressing", days_after_sowing: 25, task_description: "Apply first split dose of Nitrogen (Urea).", task_type: "Fertilizer" },
+                { task_name: "Pest Scouting", days_after_sowing: 40, task_description: "Scout for pests like Stem Borer and Leaf Folder.", task_type: "Pest Control" },
+                { task_name: "Second Top Dressing", days_after_sowing: 50, task_description: "Apply second split dose of Nitrogen and Potash.", task_type: "Fertilizer" },
+                { task_name: "Harvesting", days_after_sowing: 115, task_description: "Harvest when 80% of the grains are golden yellow.", task_type: "Harvesting" }
+            ],
+            "coconut_wct_kerala": [
+                { task_name: "Basin Opening & Weeding", days_after_sowing: 0, task_description: "Open circular basins around the palm and remove weeds before monsoon.", task_type: "Weeding" },
+                { task_name: "Pre-Monsoon Fertilization", days_after_sowing: 15, task_description: "Apply 1/3 dose of NPK fertilizers along with organic manure.", task_type: "Fertilizer" },
+                { task_name: "Pest Control (Rhinoceros Beetle)", days_after_sowing: 30, task_description: "Place pheromone traps to manage Rhinoceros Beetle.", task_type: "Pest Control" },
+                { task_name: "Post-Monsoon Fertilization", days_after_sowing: 120, task_description: "Apply remaining 2/3 dose of NPK fertilizers.", task_type: "Fertilizer" },
+                { task_name: "Irrigation Starts", days_after_sowing: 180, task_description: "Start irrigation from December to May if no rain.", task_type: "Irrigation" },
+                { task_name: "Harvesting Cycle", days_after_sowing: 365, task_description: "Harvesting is typically done every 45-60 days year-round.", task_type: "Harvesting" }
+            ],
+            "tomato_shakthi_kerala": [
+                { task_name: "Nursery Sowing", days_after_sowing: 0, task_description: "Sow seeds in nursery beds.", task_type: "Default" },
+                { task_name: "Transplanting", days_after_sowing: 25, task_description: "Transplant seedlings to the main field.", task_type: "Default" },
+                { task_name: "Staking", days_after_sowing: 40, task_description: "Provide support to plants using stakes to prevent lodging.", task_type: "Default" },
+                { task_name: "First Fertilization", days_after_sowing: 55, task_description: "Apply first dose of NPK after transplanting.", task_type: "Fertilizer" },
+                { task_name: "Disease Watch (Bacterial Wilt)", days_after_sowing: 70, task_description: "Monitor for signs of bacterial wilt.", task_type: "Pest Control" },
+                { task_name: "Harvesting Starts", days_after_sowing: 90, task_description: "Begin harvesting when fruits turn from green to reddish.", task_type: "Harvesting" }
+            ]
+            // Note: To keep page weight reasonable, only a subset is embedded.
         };
     </script>
     <script src="/js/profile.js"></script>
@@ -292,121 +350,7 @@
             }
         }
 
-        // ---------- Conversational flow using Gemini Text API ----------
-        async function getConversationalResponse(command, imageBase64 = null) {
-            try {
-                const textResponse = await getAiTextResponse(command, imageBase64);
-                const { lang, text } = textResponse;
-                const newBubble = logMessage('assistant', text);
-                statusDiv.classList.remove('thinking-animation');
-                chatHistory.push({ role: "user", parts: [{ text: command }] });
-                chatHistory.push({ role: "model", parts: [{ text }] });
-                generateAudioInBackground(text, newBubble);
-            } catch (error) {
-                console.error("Error in conversational flow:", error);
-                logMessage('assistant', window.t.connectingError || "I'm having trouble connecting. Please check the API key and try again.");
-                statusDiv.classList.remove('thinking-animation');
-            }
-        }
-
-        async function getAiTextResponse(command, imageBase64 = null) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${GEMINI_API_KEY}`;
-            const systemInstruction = {
-                role: "system",
-                parts: [{ text: `You are "Krishi Sahayak," a multilingual AI assistant. 
-- Your default response language is ALWAYS English (en-IN).
-- Only switch to another language (Hindi, Marathi, Malayalam) if the user's LATEST query is an explicit translation command.
-- Your entire output MUST be a single JSON object with "lang" (e.g., "en-IN", "hi-IN") and "text" keys.` }]
-            };
-            const userParts = [{ text: command }];
-            if (imageBase64) {
-                // Gemini inline image data expects raw base64 (without data: prefix in your previous code)
-                userParts.push({ inline_data: { mime_type: "image/jpeg", data: imageBase64 } });
-            }
-            const payload = { contents: [...chatHistory, { role: "user", parts: userParts }], systemInstruction };
-
-            const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-            if (!response.ok) throw new Error("Failed to get text response from AI.");
-            const result = await response.json();
-            // the API candidates[0].content.parts[0].text should contain JSON as text
-            const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!rawText) throw new Error("No text returned from AI.");
-            // sanitize triple backticks if present and parse
-            const sanitized = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
-            return JSON.parse(sanitized);
-        }
-
-        // ---------- Audio (TTS) generation ----------
-        async function generateAudioInBackground(text, bubbleElement) {
-            try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${GEMINI_API_KEY}`;
-                const payload = {
-                    contents: [{ parts: [{ text }] }],
-                    generationConfig: { responseModalities: ["AUDIO"] },
-                    model: "gemini-2.5-flash-preview-tts"
-                };
-                const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                if (!response.ok) throw new Error("Failed to generate audio.");
-                const result = await response.json();
-                const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-                const mimeType = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType;
-                if (audioData && mimeType) {
-                    // try to extract sample rate from mimeType if present like "audio/raw;rate=16000"
-                    let sampleRate = 16000;
-                    const match = mimeType.match(/rate=(\d+)/);
-                    if (match) sampleRate = parseInt(match[1], 10);
-                    const pcmData = base64ToArrayBuffer(audioData);
-                    // create Int16 view
-                    const pcm16 = new Int16Array(pcmData);
-                    const wavBlob = pcmToWav(pcm16, sampleRate);
-
-                    // Audio control button
-                    const audioControlBtn = document.createElement('button');
-                    const playIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-play-fill mr-2" viewBox="0 0 16 16"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg> ${window.t.playAudio || 'Play Audio'}`;
-                    const stopIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-stop-fill mr-2" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg> ${window.t.stopAudio || 'Stop Audio'}`;
-
-                    audioControlBtn.innerHTML = playIcon;
-                    audioControlBtn.className = "mt-3 flex items-center justify-center w-full py-2 px-4 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700";
-                    audioControlBtn.setAttribute('aria-label', 'Play assistant audio');
-                    bubbleElement.appendChild(audioControlBtn);
-
-                    function playWavBlob() {
-                        if (currentAudio) currentAudio.pause();
-                        const audioUrl = URL.createObjectURL(wavBlob);
-                        currentAudio = new Audio(audioUrl);
-                        currentAudio.play();
-                        audioControlBtn.innerHTML = stopIcon;
-                        audioControlBtn.classList.replace('bg-green-600', 'bg-red-600');
-                        audioControlBtn.classList.replace('hover:bg-green-700', 'hover:bg-red-700');
-                        audioControlBtn.setAttribute('aria-label', 'Stop assistant audio');
-                        currentAudio.onended = () => {
-                            audioControlBtn.innerHTML = playIcon;
-                            audioControlBtn.classList.replace('bg-red-600', 'bg-green-600');
-                            audioControlBtn.classList.replace('hover:bg-red-700', 'hover:bg-green-700');
-                            audioControlBtn.setAttribute('aria-label', 'Play assistant audio');
-                        };
-                    }
-
-                    // Auto-play high-quality TTS as soon as it's ready
-                    playWavBlob();
-
-                    audioControlBtn.onclick = () => {
-                        if (currentAudio && !currentAudio.paused) {
-                            currentAudio.pause();
-                            audioControlBtn.innerHTML = playIcon;
-                            audioControlBtn.classList.replace('bg-red-600', 'bg-green-600');
-                            audioControlBtn.classList.replace('hover:bg-red-700', 'hover:bg-green-700');
-                            audioControlBtn.setAttribute('aria-label', 'Play assistant audio');
-                        } else {
-                            playWavBlob();
-                        }
-                    };
-                }
-            } catch (error) {
-                console.error("Audio generation failed:", error);
-            }
-        }
-
+       
         // ---------- Backend-driven chat + TTS (file-chat + speak) ----------
         async function createAudioControls(replyText, langCode) {
             const audioContainer = document.createElement('div');
@@ -425,7 +369,7 @@
             async function loadAudio() {
                 if (!replyText) return;
                 try {
-                    const response = await fetch('http://localhost:5001/speak', {
+                    const response = await fetch('http://localhost:5000/speak', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ text: replyText, lang: langCode })
@@ -460,7 +404,7 @@
             statusDiv.classList.add('thinking-animation');
 
             try {
-                const res = await fetch('http://localhost:5001/file-chat', {
+                const res = await fetch('http://localhost:5000/file-chat', {
                     method: 'POST',
                     body: new URLSearchParams({ prompt: inputText, language: langCode })
                 });

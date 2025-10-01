@@ -1,13 +1,14 @@
 const mongoose = require('mongoose');
 
 const marketplaceSchema = new mongoose.Schema({
-  name: String,
-  description: String,
-  crops: [String],
-  location: [String],
-  price: String,
-  contact: String,
-  image: String
+  commodity: String,
+  state: String,
+  district: String,
+  market: String,
+  arrival_date: String,
+  min_price: String,
+  max_price: String,
+  modal_price: String
 });
 
 const Marketplace = mongoose.model('Marketplace', marketplaceSchema);

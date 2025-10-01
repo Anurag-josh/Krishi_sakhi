@@ -32,7 +32,7 @@ router.post('/ask', upload.single('file'), async (req, res) => {
       }
     }
 
-    const response = await axios.post('http://localhost:5001/file-chat', formData, {
+    const response = await axios.post('http://localhost:5000/file-chat', formData, {
       headers: formData.getHeaders(),
     });
 

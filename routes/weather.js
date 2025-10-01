@@ -4,10 +4,10 @@ const axios = require('axios');
 
 // ✅ Replace with your actual WeatherAPI key
 const WEATHER_API_KEY = '893acfd151d94bc8b4a150728250307';
-
+// Alappuzha, Ernakulam, Idukki
 // ✅ Known cities in Maharashtra for validation
 const validCities = [
-  'mumbai', 'pune', 'nagpur', 'nashik', 'aurangabad', 'solapur', 'amravati', 'kolhapur',
+  'mumbai','Alappuzha', 'pune', 'nagpur', 'nashik', 'aurangabad', 'solapur', 'amravati', 'kolhapur',
   'nanded', 'sangli', 'jalgaon', 'akola', 'latur', 'dhule', 'ahmednagar', 'chandrapur',
   'parbhani', 'beed', 'ratnagiri', 'wardha', 'satara', 'buldhana', 'yavatmal', 'osmanabad',
   'jalna', 'hingoli', 'gondia', 'nashik', 'thane', 'raigad', 'palghar', 'washim'
@@ -77,7 +77,7 @@ router.post('/', async (req, res) => {
     let sowingAdvice = null;
     if (crop) {
       try {
-        const sowingRes = await axios.post('http://localhost:5001/sowing-advice', {
+        const sowingRes = await axios.post('http://localhost:5000/sowing-advice', {
           crop,
           forecast
         });

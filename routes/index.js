@@ -66,7 +66,7 @@ router.post('/upload', isloggedin, (req, res) => {
       formData.append('lang', lang || 'en');
       // Pass selected language to Flask
 
-      const flaskResponse = await axios.post('http://localhost:5001/predict', formData, {
+      const flaskResponse = await axios.post('http://localhost:5000/predict', formData, {
         headers: {
           ...formData.getHeaders(),
           'Accept': 'application/json'

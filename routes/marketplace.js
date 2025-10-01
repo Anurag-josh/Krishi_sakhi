@@ -3,7 +3,7 @@ const router = express.Router();
 const axios = require('axios');
 const Marketplace = require('../models/marketplace');
 
-// ✅ API to get your local MongoDB data directly
+// ✅ API to get your local MongoDB data directly (no changes needed here)
 router.get('/api', async (req, res) => {
     const { crop, district } = req.query;
     try {
@@ -18,90 +18,33 @@ router.get('/api', async (req, res) => {
     }
 });
 
-// ✅ Main Marketplace route - with fallback to Friday data
+// Marketplace route - always use static data from MongoDB
 router.get('/', async (req, res) => {
     const { crop, district } = req.query;
-
-    let products = [];
-    let dataDate = null;
+    let query = {};
+    if (crop && crop !== "") query.commodity = { $regex: crop, $options: 'i' };
+    if (district && district !== "") query.district = { $regex: district, $options: 'i' };
 
     try {
-        // prepare filters for API
-        const filters = { 'filters[state.keyword]': 'Maharashtra' };
-        if (district && district !== "") {
-            filters['filters[district.keyword]'] = district;
+        const products = await Marketplace.find(query);
+        let dataDate = products.length > 0 ? products[0].arrival_date : null;
+        let noDataMessage = null;
+        if (products.length === 0) {
+            noDataMessage = "No market data found for the selected criteria.";
         }
-
-        // call API
-        const response = await axios.get(
-            'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070',
-            {
-                params: {
-                    'api-key': '579b464db66ec23bdd00000194a092a9f1a34aab722223cb63d89b60',
-                    'format': 'json',
-                    'limit': 500,
-                    'offset': 0,
-                    ...filters
-                }
-            }
-        );
-
-        products = response.data.records;
-
-        // filter crop if needed
-        if (crop && crop !== "") {
-            products = products.filter(p =>
-                p.commodity &&
-                p.commodity.toLowerCase().includes(crop.toLowerCase())
-            );
-        }
-
-        // check if data available
-        if (products.length > 0) {
-            // map data for EJS
-            products = products.map(record => ({
-                commodity: record.commodity || '',
-                variety: record.variety || '',
-                grade: record.grade || '',
-                state: record.state || '',
-                district: record.district || '',
-                market: record.market || '',
-                arrival_date: record.arrival_date || '',
-                min_price: record.min_price || '',
-                max_price: record.max_price || '',
-                modal_price: record.modal_price || ''
-            }));
-
-            dataDate = products[0].arrival_date; // pick arrival_date of first record
-        } else {
-            console.log("No live data found. Loading fallback from Friday data...");
-            // fallback to local DB (Friday data)
-            const fridayData = await Marketplace.find({});
-            products = fridayData.map(doc => ({
-                commodity: doc.crops[0] || '',
-                variety: '',
-                grade: '',
-                state: 'Maharashtra',
-                district: doc.location[0] || '',
-                market: doc.description.replace('Market: ', '') || '',
-                arrival_date: 'Last Friday',
-                min_price: doc.price.split('-')[0].trim() || '',
-                max_price: doc.price.split('-')[1].trim() || '',
-                modal_price: ''
-            }));
-            dataDate = "Last Friday";
-        }
-
-        res.render('marketplace', { products, dataDate });
-
+        res.render('marketplace', { products, dataDate, noDataMessage });
     } catch (err) {
         console.error("Failed fetching data:", err);
-        res.render('marketplace', { products: [], dataDate: null });
+        res.render('marketplace', { 
+            products: [], 
+            dataDate: null, 
+            noDataMessage: "Could not fetch data from the server. Please try again later." 
+        });
     }
 });
 
-// ✅ Only Fridays: update local DB with latest Maharashtra data
-router.get('/update-maharashtra', async (req, res) => {
+// ✅ Only Fridays: update local DB with latest Kerala data
+router.get('/update-kerala', async (req, res) => {
     try {
         // check if today is Friday
         const today = new Date();
@@ -114,14 +57,14 @@ router.get('/update-maharashtra', async (req, res) => {
         // delete old Friday data
         await Marketplace.deleteMany({});
 
-        // fetch new Friday data
+        // fetch new Friday data for Kerala
         const response = await axios.get(
             'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070',
             {
                 params: {
                     'api-key': '579b464db66ec23bdd00000194a092a9f1a34aab722223cb63d89b60',
                     'format': 'json',
-                    'filters[state.keyword]': 'Maharashtra',
+                    'filters[state.keyword]': 'Kerala', // Changed for Kerala
                     'limit': 500,
                     'offset': 0
                 }
@@ -142,7 +85,7 @@ router.get('/update-maharashtra', async (req, res) => {
             saved.push(doc);
         }
 
-        res.send(`Saved ${saved.length} records to local database for Friday fallback.`);
+        res.send(`Saved ${saved.length} records to local database for Friday fallback (Kerala).`);
 
     } catch (err) {
         console.error(err);
@@ -150,4 +93,4 @@ router.get('/update-maharashtra', async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = router; 
